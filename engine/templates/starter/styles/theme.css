@@ -1,0 +1,15 @@
+/* Starter tokens only. pa-designer replaces this file with the approved visual identity
+   for every presentation — never ship the starter look. */
+:root {
+  --pa-bg: #ffffff;
+  --pa-surface: #f3f4f6;
+  --pa-text: #0f1115;
+  --pa-text-muted: #5a606b;
+  --pa-accent: #2547f4;
+  --pa-line: rgba(15, 17, 21, .14);
+  --pa-font-display: 'Inter Variable', sans-serif;
+  --pa-font-body: 'Inter Variable', sans-serif;
+}
+.slide h1 { font: 800 var(--pa-fs-h1)/1.02 var(--pa-font-display); letter-spacing: -0.03em; margin: 0; }
+.slide h2 { font: 700 var(--pa-fs-h2)/1.08 var(--pa-font-display); letter-spacing: -0.02em; margin: 0 0 40px; }
+.slide p { margin: 0; max-width: 34ch; }

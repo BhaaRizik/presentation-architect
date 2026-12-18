@@ -1,0 +1,147 @@
+/* Presentation Architect — Deck Runtime base styles.
+   Structural only: visual identity belongs to each deck's styles/theme.css.
+   Stage is a fixed 1920x1080 canvas scaled to the viewport. */
+
+:root {
+  --pa-w: 1920px;
+  --pa-h: 1080px;
+  /* Token defaults — every deck overrides these in its theme. */
+  --pa-bg: #ffffff;
+  --pa-surface: #f4f4f5;
+  --pa-text: #111114;
+  --pa-text-muted: #5b5b66;
+  --pa-accent: #2547f4;
+  --pa-accent-2: #ff6a3d;
+  --pa-line: rgba(17, 17, 20, 0.14);
+  --pa-highlight: rgba(255, 214, 0, 0.55);
+  --pa-font-display: system-ui, sans-serif;
+  --pa-font-body: system-ui, sans-serif;
+  --pa-font-mono: ui-monospace, monospace;
+  --pa-safe-x: 120px;
+  --pa-safe-y: 96px;
+  --pa-gap: 48px;
+  --pa-fs-hero: 140px;
+  --pa-fs-h1: 88px;
+  --pa-fs-h2: 64px;
+  --pa-fs-h3: 44px;
+  --pa-fs-body: 32px;
+  --pa-fs-small: 24px;
+  --pa-fs-caption: 20px;
+  --pa-letterbox: #000;
+  --pa-chart-1: #2547f4; --pa-chart-2: #ff6a3d; --pa-chart-3: #12b886; --pa-chart-4: #f59f00;
+  --pa-chart-5: #7048e8; --pa-chart-6: #e64980; --pa-chart-7: #15aabf; --pa-chart-8: #868e96;
+  --pa-chart-text: var(--pa-text-muted);
+  --pa-chart-grid: var(--pa-line);
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--pa-letterbox); }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.pa-viewport { position: fixed; inset: 0; overflow: hidden; }
+.pa-stage {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--pa-w); height: var(--pa-h);
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: var(--pa-bg);
+  color: var(--pa-text);
+  font-family: var(--pa-font-body);
+  font-size: var(--pa-fs-body);
+  line-height: 1.35;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+.pa-stage > .slide {
+  position: absolute; inset: 0;
+  box-sizing: border-box;
+  padding: var(--pa-safe-y) var(--pa-safe-x);
+  background: var(--pa-slide-bg, var(--pa-bg));
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pa-stage > .slide.pa-current,
+.pa-stage > .slide.pa-leaving { visibility: visible; pointer-events: auto; }
+.pa-stage > .slide.pa-leaving { pointer-events: none; z-index: 1; }
+.pa-stage > .slide.pa-current { z-index: 2; }
+.slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide aside.notes, .slide .notes { display: none !important; }
+
+/* Progressive disclosure */
+.slide [data-step]:not(.pa-shown) { visibility: hidden; }
+.slide [data-step-out].pa-gone { visibility: hidden; }
+[data-anim^="grow"], [data-anim="pop"], [data-anim="scale"] { transform-box: fill-box; }
+
+/* Highlight preset (text marker) */
+.pa-hl, [data-anim="highlight"] {
+  background-image: linear-gradient(var(--pa-highlight), var(--pa-highlight));
+  background-repeat: no-repeat;
+  background-size: 100% 38%;
+  background-position: 0 88%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+[dir="rtl"] .pa-hl, [dir="rtl"] [data-anim="highlight"] { background-position: 100% 88%; }
+.pa-word { display: inline-block; white-space: pre; }
+.pa-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* Structural helpers (optional; themes may ignore them) */
+.pa-fill { position: absolute; inset: 0; }
+.pa-bleed { position: absolute; inset: 0; padding: 0; }
+.pa-row { display: flex; gap: var(--pa-gap); }
+.pa-col { display: flex; flex-direction: column; gap: var(--pa-gap); }
+.pa-grid { display: grid; gap: var(--pa-gap); }
+.pa-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pa-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pa-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pa-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pa-center { display: flex; align-items: center; justify-content: center; }
+.pa-chart { position: relative; width: 100%; height: 100%; min-height: 200px; }
+.pa-mermaid svg { width: 100%; height: 100%; max-width: 100%; }
+.pa-num { font-variant-numeric: tabular-nums; }
+.pa-ltr { direction: ltr; unicode-bidi: isolate; }
+.pa-rtl { direction: rtl; unicode-bidi: isolate; }
+.pa-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Runtime UI (never printed) ---------- */
+.pa-ui { position: fixed; inset: 0; pointer-events: none; z-index: 50; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.pa-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--pa-accent); opacity: .85; transition: width .4s ease; }
+[dir="rtl"] .pa-progress { left: auto; right: 0; }
+.pa-counter { position: absolute; right: 14px; bottom: 10px; color: #fff; background: rgba(0,0,0,.55); padding: 3px 9px; border-radius: 999px; opacity: 0; transition: opacity .3s; font-variant-numeric: tabular-nums; }
+body.pa-ui-awake .pa-counter { opacity: 1; }
+.pa-toast { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); background: rgba(0,0,0,.78); color: #fff; padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .25s; }
+.pa-toast.on { opacity: 1; }
+.pa-curtain { position: fixed; inset: 0; z-index: 60; background: #000; display: none; }
+.pa-curtain.white { background: #fff; }
+body.pa-curtain-on .pa-curtain { display: block; }
+.pa-notes-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(12,12,16,.92); color: #f2f2f2; padding: 16px 24px; font-size: 18px; display: none; pointer-events: auto; }
+body.pa-notes-on .pa-notes-panel { display: block; }
+.pa-help { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.6); pointer-events: auto; }
+body.pa-help-on .pa-help { display: flex; }
+.pa-help-card { background: #fff; color: #111; border-radius: 14px; padding: 24px 30px; min-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,.35); direction: ltr; }
+.pa-help-card h3 { margin: 0 0 12px; font-size: 18px; }
+.pa-help-card table { border-collapse: collapse; }
+.pa-help-card td { padding: 4px 14px 4px 0; }
+.pa-help-card kbd { background: #eee; border-radius: 4px; padding: 1px 6px; font: 13px ui-monospace, monospace; }
+.pa-overview { position: fixed; inset: 0; z-index: 40; background: #0d0d10; overflow: auto; display: none; padding: 32px; box-sizing: border-box; }
+body.pa-overview-on .pa-overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; align-content: start; }
+.pa-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; cursor: pointer; outline: 2px solid transparent; background: #222; }
+.pa-thumb.is-current { outline-color: var(--pa-accent); }
+.pa-stage.pa-stage-clone { left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.pa-stage.pa-stage-clone > .slide { visibility: visible !important; }
+.pa-thumb .pa-thumb-num { position: absolute; left: 6px; bottom: 6px; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; padding: 1px 7px; border-radius: 999px; }
+.pa-final [data-step] { visibility: visible !important; }
+
+/* ---------- Print / PDF mode ---------- */
+@page { size: 1920px 1080px; margin: 0; }
+body.pa-print, html.pa-print { overflow: visible; height: auto; background: none; }
+body.pa-print .pa-viewport { position: static; overflow: visible; }
+body.pa-print .pa-stage { position: static; transform: none !important; width: auto; height: auto; overflow: visible; background: none; }
+body.pa-print .pa-stage > .slide { position: relative; width: 1920px; height: 1080px; visibility: visible; break-after: page; page-break-after: always; }
+body.pa-print .pa-stage > .slide:last-child { break-after: auto; page-break-after: auto; }
+body.pa-print .pa-ui, body.pa-print .pa-overview { display: none !important; }
+@media print {
+  html, body { overflow: visible !important; height: auto !important; background: none !important; }
+  .pa-ui, .pa-overview, .pa-curtain { display: none !important; }
+}
