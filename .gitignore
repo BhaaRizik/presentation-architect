@@ -4,3 +4,4 @@ output/
 *.log
 tests/e2e/*/out/
 mcp/dist/
+tests/e2e/logs/

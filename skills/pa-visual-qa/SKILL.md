@@ -7,8 +7,7 @@ description: Visual quality assurance for rendered presentations — the automat
 
 ## 1. Run the pipeline
 ```bash
-PA="${PA_HOME:-$HOME/presentation-architect}"
-node "$PA/engine/bin/pa.mjs" all <dir>
+node ~/presentation-architect/engine/bin/pa.mjs all <dir>
 ```
 Produces `previews/slide-NN.png` (1920×1080, final state), `previews/contact-sheet.png`, `qa/qa-report.json` (per-slide findings), `qa/pdf-report.json`, `qa/pdf-pages/`, `qa/automated-qa.md` (summary + gate). Exit code 1 = critical issues.
 

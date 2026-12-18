@@ -54,3 +54,20 @@ export function mdTable(rows, max = 60) {
   if (rows.length > max + 1) out.push(`\n_(${rows.length - max - 1} more rows in the CSV export)_`);
   return out.join('\n');
 }
+
+// Minimal HTML → Markdown for clean converter output (mammoth): headings, paragraphs, lists, tables, emphasis.
+export function htmlToMarkdown(html) {
+  const dec = (s) => s.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const inline = (s) => dec(s.replace(/<(strong|b)>(.*?)<\/\1>/gi, '**$2**').replace(/<(em|i)>(.*?)<\/\1>/gi, '_$2_').replace(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gi, '$2 ($1)'));
+  let out = html;
+  out = out.replace(/<table[^>]*>([\s\S]*?)<\/table>/gi, (m, body) => {
+    const rows = [...body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((c) => inline(c[1])));
+    return '\n\n' + mdTable(rows, 200) + '\n\n';
+  });
+  out = out.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (m, n, x) => `\n\n${'#'.repeat(+n + 1)} ${inline(x)}\n\n`);
+  out = out.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (m, x) => `\n- ${inline(x)}`);
+  out = out.replace(/<\/?(ul|ol)[^>]*>/gi, '\n');
+  out = out.replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, (m, x) => `\n\n${inline(x)}\n\n`);
+  out = out.replace(/<(?!\/?(?:\|))[^>]+>/g, '');
+  return out.replace(/\n{3,}/g, '\n\n').trim();
+}

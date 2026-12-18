@@ -7,8 +7,7 @@ description: Reading and analysing user-provided URLs for a presentation (resear
 
 ## Fetch
 ```bash
-PA="${PA_HOME:-$HOME/presentation-architect}"
-node "$PA/engine/bin/pa.mjs" fetch "<url1>" "<url2>" --into <presentation-dir>
+node ~/presentation-architect/engine/bin/pa.mjs fetch "<url1>" "<url2>" --into <presentation-dir>
 ```
 - Renders the page in Chromium (JS sites work), extracts the article with Mozilla Readability, records title, publisher, author, published/modified dates (meta tags + JSON-LD), canonical URL, HTTP status → `research/sources/W<n>-<slug>.md` + `index.json`.
 - Failures are recorded as `status: inaccessible` with the reason (HTTP 4xx/5xx, timeout, private host refused).

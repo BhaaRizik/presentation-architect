@@ -79,12 +79,11 @@ Reference as `assets/…` (from slides) or `../assets/…` (from styles). Everyt
 
 ## Commands
 ```bash
-PA="${PA_HOME:-$HOME/presentation-architect}"
-node "$PA/engine/bin/pa.mjs" build <dir>   # → presentation.html (+ qa/build.json)
-node "$PA/engine/bin/pa.mjs" qa <dir>      # → previews/slide-NN.png, contact-sheet.png, qa/qa-report.json
-node "$PA/engine/bin/pa.mjs" pdf <dir>     # → presentation.pdf + qa/pdf-report.json
-node "$PA/engine/bin/pa.mjs" all <dir>     # all of the above + qa/automated-qa.md; exit 1 on critical
-node "$PA/engine/bin/pa.mjs" open <dir>    # open in default browser
+node ~/presentation-architect/engine/bin/pa.mjs build <dir>   # → presentation.html (+ qa/build.json)
+node ~/presentation-architect/engine/bin/pa.mjs qa <dir>      # → previews/slide-NN.png, contact-sheet.png, qa/qa-report.json
+node ~/presentation-architect/engine/bin/pa.mjs pdf <dir>     # → presentation.pdf + qa/pdf-report.json
+node ~/presentation-architect/engine/bin/pa.mjs all <dir>     # all of the above + qa/automated-qa.md; exit 1 on critical
+node ~/presentation-architect/engine/bin/pa.mjs open <dir>    # open in default browser
 ```
 URL modes for manual checks: `presentation.html?final` (everything in end state), `?print`, `?motion=none|subtle|dynamic|cinematic`, `?slide=7`, `#/7/2` (slide 7, build 2), `?autoplay`.
 

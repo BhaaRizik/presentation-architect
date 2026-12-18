@@ -21,8 +21,7 @@ storyline.md (approved), design-proposal.md (approved concept), source/styles/th
 
 # Verify (always, before returning)
 ```
-PA="${PA_HOME:-$HOME/presentation-architect}"
-node "$PA/engine/bin/pa.mjs" all <presentation-dir>
+node ~/presentation-architect/engine/bin/pa.mjs all <presentation-dir>
 ```
 Read `qa/automated-qa.md`; open the previews of any slide with findings (Read the PNG) and fix: overflow → tighten copy or adjust layout, not just shrink fonts; overlap → fix the grid; contrast → token change via designer guidance; font-fallback → declare the font. Re-run until there are no critical findings. Report remaining major/minor findings honestly.
 

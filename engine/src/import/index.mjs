@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import JSZip from 'jszip';
 import Papa from 'papaparse';
-import { sourcesDir, slug, sha, writeSource, mdTable } from './common.mjs';
+import { sourcesDir, slug, sha, writeSource, mdTable, htmlToMarkdown } from './common.mjs';
 import { launch } from '../browser.mjs';
 
 const require = createRequire(import.meta.url);
@@ -73,10 +73,12 @@ async function xlsxSheets(buf) {
   const shared = [...ss.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => [...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => decode(t[1])).join(''));
   const wb = await zip.file('xl/workbook.xml').async('string');
   const rels = await zip.file('xl/_rels/workbook.xml.rels').async('string');
-  const relMap = Object.fromEntries([...rels.matchAll(/<Relationship[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const attr = (tag, name) => { const m = new RegExp(`\\s${name}="([^"]*)"`).exec(tag); return m ? m[1] : null; };
+  const relMap = Object.fromEntries([...rels.matchAll(/<Relationship\b[^>]*>/g)].map((m) => [attr(m[0], 'Id'), attr(m[0], 'Target')]));
   const sheets = [];
-  for (const m of wb.matchAll(/<sheet\b[^>]*name="([^"]+)"[^>]*r:id="([^"]+)"/g)) {
-    let target = relMap[m[2]]; if (!target) continue;
+  for (const m of wb.matchAll(/<sheet\b[^>]*>/g)) {
+    const sheetName = attr(m[0], 'name'), rid = attr(m[0], 'r:id');
+    let target = relMap[rid]; if (!target || !sheetName) continue;
     target = target.startsWith('/') ? target.slice(1) : 'xl/' + target.replace(/^\.\//, '');
     const f = zip.file(target); if (!f) continue;
     const xml = await f.async('string');
@@ -92,12 +94,12 @@ async function xlsxSheets(buf) {
         let val = '';
         if (t && t[1] === 's' && v) val = shared[+v[1]] ?? '';
         else if (t && t[1] === 'inlineStr') val = [...inner.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((x) => decode(x[1])).join('');
-        else if (v) val = decode(v[1]);
+        else if (v) { val = decode(v[1]); if (/^-?\d+\.\d{9,}$/.test(val)) val = String(Number(Number(val).toPrecision(12))); }
         row[col] = val;
       }
       rows.push(Array.from(row, (x) => x ?? ''));
     }
-    sheets.push({ name: decode(m[1]), rows });
+    sheets.push({ name: decode(sheetName), rows });
   }
   return sheets;
 }
@@ -107,7 +109,7 @@ function columnStats(rows) {
   const head = rows[0];
   const lines = ['| Column | Numeric values | Min | Max | Mean |', '| --- | --- | --- | --- | --- |'];
   head.forEach((h, i) => {
-    const nums = rows.slice(1).map((r) => parseFloat(String(r[i] ?? '').replace(/[,%$€£₪]/g, ''))).filter((x) => !isNaN(x));
+    const nums = rows.slice(1).map((r) => String(r[i] ?? '').replace(/[,%$€£₪\s]/g, '')).filter((x) => /^-?\d+(\.\d+)?$/.test(x)).map(Number);
     if (nums.length >= Math.max(2, (rows.length - 1) * 0.6)) {
       const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
       lines.push(`| ${String(h).replace(/\|/g, '/')} | ${nums.length} | ${Math.min(...nums)} | ${Math.max(...nums)} | ${+mean.toFixed(3)} |`);
@@ -139,8 +141,8 @@ export async function importDocuments(files, into) {
         body = r.pages.map((p, i) => `## Page ${i + 1}\n\n${p || '_(no extractable text — scanned image? OCR not available)_'}`).join('\n\n');
       } else if (ext === '.docx') {
         const mammoth = (await import('mammoth')).default;
-        const r = await mammoth.convertToMarkdown({ buffer: buf });
-        body = r.value.replace(/\\([.\-()!#])/g, '$1');
+        const r = await mammoth.convertToHtml({ buffer: buf });
+        body = htmlToMarkdown(r.value);
         if (r.messages.length) meta.extractionWarnings = r.messages.length;
       } else if (ext === '.pptx') {
         const s = await pptxText(buf);

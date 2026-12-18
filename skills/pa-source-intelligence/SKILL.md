@@ -62,4 +62,4 @@ Every expansion of scope is a user decision recorded here and in approvals.md.
 `confidence`: `verified` (≥2 independent sources agree, or 1 primary source) · `single-source` · `conflicting` (list in `conflicts` + knowledge-gaps.md) · `unverified` (keep off slides or label).
 
 ## Validation
-`node "${PA_HOME:-$HOME/presentation-architect}/engine/bin/pa.mjs" research validate <dir>` checks: all 7 files present and non-empty, ids unique, every fact cites ≥1 known source, origins allowed by the mode, dates recorded, citations reference every source. Critical issues block the storyline gate.
+`node ~/presentation-architect/engine/bin/pa.mjs research validate <dir>` checks: all 7 files present and non-empty, ids unique, every fact cites ≥1 known source, origins allowed by the mode, dates recorded, citations reference every source. Critical issues block the storyline gate.

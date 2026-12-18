@@ -8,12 +8,11 @@ argument-hint: "[topic or request] [URLs…] [file paths…]"
 
 You (main session or `pa-orchestrator`) coordinate the `pa-*` team. If you are a plain main session invoked via `/pa-presentation`, act as the orchestrator described in `~/.claude/agents/pa-orchestrator.md`: delegate to the `pa-*` sub-agents with the Agent tool.
 
-Engine CLI (cross-platform; Node ≥ 20.11):
+Engine CLI (cross-platform; Node ≥ 20.11). The repository lives at `~/presentation-architect` (same path on macOS and Windows/Git Bash). If it was cloned elsewhere, use `$PA_HOME/engine/bin/pa.mjs` instead in every command below and in the other pa-* skills:
 ```bash
-PA="${PA_HOME:-$HOME/presentation-architect}"
-node "$PA/engine/bin/pa.mjs" doctor          # environment check — run once per session
-node "$PA/engine/bin/pa.mjs" new "<Title>" [--lang en|ar|he] [--out <dir>]
-node "$PA/engine/bin/pa.mjs" all <dir>       # build → render → audit → pdf → validate
+node ~/presentation-architect/engine/bin/pa.mjs doctor          # environment check — run once per session
+node ~/presentation-architect/engine/bin/pa.mjs new "<Title>" [--lang en|ar|he] [--out <dir>]
+node ~/presentation-architect/engine/bin/pa.mjs all <dir>       # build → render → audit → pdf → validate
 ```
 
 ## Stage 0 — Classify the request

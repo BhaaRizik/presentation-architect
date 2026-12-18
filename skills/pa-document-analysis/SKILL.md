@@ -7,7 +7,7 @@ description: Extracting and analysing uploaded materials for a presentation — 
 
 ## Extract
 ```bash
-node "${PA_HOME:-$HOME/presentation-architect}/engine/bin/pa.mjs" import <file…> --into <presentation-dir>
+node ~/presentation-architect/engine/bin/pa.mjs import <file…> --into <presentation-dir>
 ```
 | Type | What you get |
 |---|---|

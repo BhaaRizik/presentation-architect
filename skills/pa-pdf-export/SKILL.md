@@ -7,7 +7,7 @@ description: Exporting presentations to high-quality PDF from the final HTML wit
 
 ## Export
 ```bash
-node "${PA_HOME:-$HOME/presentation-architect}/engine/bin/pa.mjs" pdf <dir>     # or as part of: pa all <dir>
+node ~/presentation-architect/engine/bin/pa.mjs pdf <dir>     # or as part of: pa all <dir>
 ```
 How it works: opens `presentation.html?print` from disk (offline, external requests blocked) → the runtime lays out every slide as a 1920×1080 page, completes all builds, counters, chart and diagram states and `PA.onEnter` timelines (`progress(1)`) → Chromium `page.pdf` with `printBackground`, CSS page size 1920×1080 px (= 1440×810 pt, 16:9), tagged PDF → metadata (title, creator).
 Charts are SVG → vector in the PDF. Fonts: static fonts embed as TrueType/CID; variable fonts embed as Type3 glyph programs (Chromium behaviour) — both are embedded and text remains selectable/searchable.

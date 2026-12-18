@@ -94,6 +94,11 @@ function install() {
   const wantCopy = flag('--copy');
   const force = flag('--force');
   log(`Presentation Architect → ${CLAUDE_DIR}\n  source of truth: ${PA_HOME}\n  mode: ${wantCopy ? 'copy' : 'link (fallback: copy)'}`);
+  const expected = path.join(os.homedir(), 'presentation-architect');
+  if (realp(expected) !== realp(PA_HOME)) {
+    log(`  ⚠ The skills call the engine at ${expected}. This clone is elsewhere: set PA_HOME=${PA_HOME} in your environment`);
+    log(`    (or move/clone the repository to ${expected}).`);
+  }
   const items = desiredItems();
   const result = [];
   let skipped = 0, backedUp = false;
