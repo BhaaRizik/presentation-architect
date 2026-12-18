@@ -2,7 +2,7 @@
   "name": "presentation-architect",
   "version": "1.0.0",
   "private": true,
-  "description": "Presentation Architect — AI presentation team engine: portable HTML decks, PDF export, visual QA, research tooling, MCP server.",
+  "description": "Presentation Architect \u2014 AI presentation team engine: portable HTML decks, PDF export, visual QA, research tooling, MCP server.",
   "type": "module",
   "license": "UNLICENSED",
   "engines": {
@@ -14,10 +14,13 @@
   },
   "scripts": {
     "pa": "node engine/bin/pa.mjs",
-    "postinstall": "node engine/bin/pa.mjs doctor --quiet || true",
     "browsers": "playwright install chromium",
     "test": "node tests/run-all.mjs",
-    "mcp": "node mcp/server.mjs"
+    "mcp": "node mcp/server.mjs",
+    "doctor": "node engine/bin/pa.mjs doctor",
+    "install:claude": "node scripts/install.mjs install",
+    "uninstall:claude": "node scripts/install.mjs uninstall",
+    "test:mcp": "node tests/mcp-client.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cairo": "5.3.1",

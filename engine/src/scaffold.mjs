@@ -20,9 +20,17 @@ export function scaffold(dir, { title = 'Untitled', lang = 'en' } = {}) {
   const deckPath = path.join(dir, 'source', 'deck.json');
   const deck = JSON.parse(fs.readFileSync(deckPath, 'utf8'));
   deck.title = title; deck.lang = lang;
-  if (lang.startsWith('ar')) { deck.dir = 'rtl'; deck.fonts = [{ id: 'ibm-plex-sans-arabic', weights: [400, 600, 700] }]; }
-  if (lang.startsWith('he')) { deck.dir = 'rtl'; deck.fonts = [{ id: 'heebo' }]; }
+  let family = null;
+  if (lang.startsWith('ar')) { deck.dir = 'rtl'; deck.fonts = [{ id: 'ibm-plex-sans-arabic', weights: [400, 600, 700] }]; deck.numberLocale = 'ar-SA-u-nu-latn'; family = "'IBM Plex Sans Arabic'"; }
+  if (lang.startsWith('he')) { deck.dir = 'rtl'; deck.fonts = [{ id: 'heebo' }]; deck.numberLocale = 'he-IL'; family = "'Heebo Variable'"; }
   fs.writeFileSync(deckPath, JSON.stringify(deck, null, 2) + '\n');
+  if (family) {
+    const themePath = path.join(dir, 'source', 'styles', 'theme.css');
+    fs.writeFileSync(themePath, fs.readFileSync(themePath, 'utf8').replace(/'Inter Variable'/g, family));
+  }
+  const titlePath = path.join(dir, 'source', 'slides', '01-title.html');
+  const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  fs.writeFileSync(titlePath, fs.readFileSync(titlePath, 'utf8').replace('Untitled presentation', esc(title)));
   const project = {
     name: path.basename(dir), title, lang, createdAt: new Date().toISOString(),
     stage: 'brief', researchMode: null,
