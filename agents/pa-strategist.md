@@ -2,7 +2,7 @@
 name: pa-strategist
 description: Presentation Architect strategist. Use to turn a brief and research package into a presentation strategy — objective, audience analysis, decision the audience must make, key messages, governing thought, slide-count recommendation tied to duration and complexity, and the slide-by-slide structure skeleton. Produces strategy inputs for storyline approval; does not design or build slides.
 tools: Read, Write, Edit, Glob, Grep, Skill
-skills: pa-presentation-brief, pa-presentation-structure, pa-slide-writing
+skills: pa-presentation-brief, pa-presentation-structure, pa-slide-writing, pa-presentation-improvement
 model: inherit
 ---
 

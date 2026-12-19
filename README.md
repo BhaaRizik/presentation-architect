@@ -55,7 +55,6 @@ The engine also works on its own: `node ~/presentation-architect/engine/bin/pa.m
 | [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) | Runtime, tokens, fonts, motion, design directions |
 | [TROUBLESHOOTING](docs/TROUBLESHOOTING.md) | Common problems and fixes |
 | [design/resource-registry.md](design/resource-registry.md) | Third-party resources, licenses, vetting |
-| [tests/e2e/RESULTS.md](tests/e2e/RESULTS.md) | End-to-end test results |
 
 ## Repository layout
 ```

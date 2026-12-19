@@ -2,7 +2,7 @@
 name: pa-designer
 description: Presentation Architect visual designer. Use to create a presentation-specific visual identity — design analysis, 1–3 distinct design concepts for approval, color system, typography, layout grid, image art direction, chart and diagram style — and then implement the approved design as source/styles/theme.css plus reusable slide compositions. Every deck gets an independent identity; never reuses a fixed template.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, Skill
-skills: pa-design-intelligence, pa-typography-color, pa-layout-composition, pa-slide-archetypes, pa-image-art-direction, pa-design-systems
+skills: pa-design-intelligence, pa-typography-color, pa-layout-composition, pa-slide-archetypes, pa-image-art-direction, pa-design-systems, pa-resource-vetting
 model: inherit
 ---
 

@@ -82,8 +82,8 @@
 
 | Skill | Covers (requested names) | Used by | Lines | Summary |
 |---|---|---|---|---|
-| `pa-presentation-improvement` | presentation-redesign, content-improvement, presentation-condensing, presentation-expansion | orchestrator / on demand | 29 | Improving existing presentations |
-| `pa-resource-vetting` | design inspiration & continuous improvement (§14) | orchestrator / on demand | 27 | Discovering and vetting third-party resources for the presentation team |
+| `pa-presentation-improvement` | presentation-redesign, content-improvement, presentation-condensing, presentation-expansion | pa-strategist | 29 | Improving existing presentations |
+| `pa-resource-vetting` | design inspiration & continuous improvement (§14) | pa-designer | 27 | Discovering and vetting third-party resources for the presentation team |
 
 ## Engine tools the skills rely on
 
