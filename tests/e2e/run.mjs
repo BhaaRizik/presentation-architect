@@ -31,12 +31,17 @@ This is an automated end-to-end test of the Presentation Architect team. No huma
 
 function run(c) {
   return new Promise((resolve) => {
-    const log = fs.createWriteStream(path.join(HERE, 'logs', `${c.id}.jsonl`));
+    const log = fs.createWriteStream(path.join(HERE, 'logs', `${c.id}.jsonl`), { flags: 'a' });
     const tools = ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', 'TodoWrite', 'Agent',
       'Bash(node:*)', 'Bash(ls:*)', 'Bash(cat:*)', 'Bash(head:*)', 'Bash(tail:*)', 'Bash(wc:*)', 'Bash(mkdir:*)', 'Bash(cp:*)', 'Bash(mv:*)', 'Bash(find:*)', 'Bash(grep:*)', 'Bash(python3:*)', 'Bash(jq:*)', 'Bash(sed -n:*)'];
     if (c.web) tools.push('WebFetch', 'WebSearch');
+    const dir = path.join(OUT, c.id);
+    const resume = fs.existsSync(path.join(dir, 'project.json'));
+    const prompt = resume
+      ? `RESUME: the presentation for this request already exists at ${dir} (an earlier run was interrupted by a usage limit). Read project.json, approvals.md and the existing files, keep everything already approved, and continue the workflow from the recorded stage through delivery. Do not run "pa new" again.\n\nOriginal request:\n${c.prompt}${harness(c)}`
+      : c.prompt + harness(c);
     const argv = ['-p', '--agent', 'pa-orchestrator', '--permission-mode', 'acceptEdits', '--add-dir', PA_HOME,
-      '--output-format', 'stream-json', '--verbose', '--allowedTools', ...tools, '--', c.prompt + harness(c)];
+      '--output-format', 'stream-json', '--verbose', '--allowedTools', ...tools, '--', prompt];
     const t0 = Date.now();
     const p = spawn('claude', argv, { cwd: OUT, env: { ...process.env, PA_OUTPUT_DIR: OUT } });
     p.stdout.pipe(log); p.stderr.pipe(log);
